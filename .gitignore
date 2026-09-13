@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# 原始样本 / 反混淆 / 反编译中间产物（不随仓库分发）
+q40953852/
+deobfuscated/
+decompiled/
+
+# 原产品的版权媒体（壁纸 jpg、浏览器快捷方式 exe/lnk、wav）
+assets/wallpaper/*.jpg
+assets/wallpaper/*.bmp
+assets/zy/
+assets/*.wav
+
+# 本机工作数据与日志
+debug.log
+.workbuddy/
