@@ -4,7 +4,7 @@
 
 本仓库由 GLM5.3-Flash 对部分未去混淆代码进行还原。
 
-> 本仓库是针对「学生机房管理助手」（www.jfglzs.com）v13.1 的
+> 本仓库是针对「学生机房管理助手」（www.jfglzs.com）v13.5 的
 > 反向工程还原项目。
 >
 > 下面每一条都有 `src/` 里可以逐行对照的实现。
@@ -64,6 +64,7 @@
 | `src/Zmserv` | zmserv.exe | 守护服务：进程失守即强制关机 |
 | `src/Uninstall` | uninstall.exe | 卸载器 |
 | `src/About` | about.exe | 管理控制台小窗 |
+| `src/Zy` | zy\*.exe（10 个） | 浏览器主页锁定小程序：`Form1_Load` 隐藏窗口并 `Shell(浏览器路径 + " www.zmyxl2008.com")` |
 
 ## 构建
 

@@ -412,7 +412,7 @@ public class Form3 : Form
 	// - Edge / Chrome：DownloadRestrictions=0（0=不限）、SaveAs=1（允许另存）、
 	//       DeveloperToolsAvailability=0（放开 F12）；
 	// - Firefox：DisableDownloads=0、BlockAboutDownloads=0、DeveloperToolsAvailability=0。
-	// 副作用：写 HKLM/HKCU 策略注册表；结束 chrome/msedge/firefox/iexplorer 进程。
+	// 副作用：写 HKLM/HKCU 策略注册表；结束 chrome/msedge/firefox/iexplore 进程。
 	private void RunRepository()
 	{
 		// —— IE 内核下载/保存限制放开 ——
@@ -449,7 +449,7 @@ public class Form3 : Form
 			{
 				processesByName3[k].Kill();
 			}
-			Process[] processesByName4 = Process.GetProcessesByName("iexplorer");
+			Process[] processesByName4 = Process.GetProcessesByName("iexplore");
 			for (int l = 0; l < processesByName4.Length; l++)
 			{
 				processesByName4[l].Kill();

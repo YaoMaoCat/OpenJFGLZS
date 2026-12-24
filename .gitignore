@@ -9,6 +9,7 @@ obj/
 
 # 原始样本 / 反混淆 / 反编译中间产物（不随仓库分发）
 q40953852/
+v135/
 deobfuscated/
 decompiled/
 

@@ -319,7 +319,7 @@ public class Form1 : Form
 	//   Timer_jiyu(15000ms)-> CompareObject 极域注册项与 2 服务巡检
 	//   Timer3(1000ms)  -> (未挂处理，预留)
 	//   Timer_updatehosts(10000/60000ms)-> RestartObject 周期刷新线上黑名单 hosts
-	//   Timer_route(11000ms)-> SetupObject route.exe 劫持(IFEO Debugger)检测
+	//   Timer_route(11000ms)-> (v13.5 已移除原 SetupObject 的 route.exe 劫持检测)
 	//   Timer_jcm(5000ms)-> (进程检测临时启用)
 	[CompilerGenerated]
 	[AccessedThroughProperty("Timer1")]
@@ -697,18 +697,7 @@ public class Form1 : Form
 		[CompilerGenerated]
 		set
 		{
-			EventHandler value2 = SetupObject;
-			System.Windows.Forms.Timer timer = _FieldStub;
-			if (timer != null)
-			{
-				timer.Tick -= value2;
-			}
 			_FieldStub = value;
-			timer = _FieldStub;
-			if (timer != null)
-			{
-				timer.Tick += value2;
-			}
 		}
 	}
 
@@ -820,8 +809,6 @@ public class Form1 : Form
 		}
 
 		_InvocationStub++;
-		// 读 HKCU\Software\jfglzs\zhuye（线上黑名单服务器域名，默认回退见 RegisterObject）。
-		Quiet(() => m_StrategyStub = Conversions.ToString(ComposerStub.ManageObject(Registry.CurrentUser, "Software\\jfglzs", "zhuye", "")));
 		// 联网拉取线上黑名单 http://<zhuye>/hmd_net.txt 并写 hosts（on 模式）。
 		Quiet(() => QueryObject("http://" + m_StrategyStub + "/hmd_net.txt", "on"));
 		// 备份当前 hosts 为 hosts2（撤掉只读/隐藏/系统属性以便覆盖）。
@@ -1351,7 +1338,7 @@ public class Form1 : Form
 						else
 						{
 							BeginInvoke(new MethodInvoker(PrintObject));
-							Thread.Sleep(2000);
+							Thread.Sleep(500);
 							processById.Kill();
 						}
 					}
@@ -1651,56 +1638,9 @@ public class Form1 : Form
 			File.Copy(_TokenStub, _TokenStub + "2", overwrite: true);
 			Timer_updatehosts.Enabled = false;
 		}
-		checked
-		{
-			// 满 3 次后把刷新周期加大到 60s 一次。
-			_AttributeStub++;
-			if (_AttributeStub > 3L)
-			{
-				Timer_updatehosts.Interval = 60000;
-			}
-		}
 	}
 
-	/// <summary>Timer_route 每 11s：route.exe 的 IFEO 劫持检测——Debugger 被设为 null 则复原。</summary>
-	/// <remarks>副作用：改写 HKLM IFEO\route.exe 的 Debugger 值。</remarks>
-	private void SetupObject(object sender, EventArgs e)
-	{
-		// 检测 IFEO 劫持：route.exe 的 Debugger 若已被清除(null)视为正常。
-		if (Operators.CompareString(Conversions.ToString(ComposerStub.ManageObject(Registry.LocalMachine, "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\route.exe", "Debugger", "")), "null", TextCompare: false) == 0)
-		{
-			if (dispatcherStub)
-			{
-				ConfigurationStub.CalcObject.Form3.Close();
-			}
-			dispatcherStub = false;
-			return;
-		}
-		checked
-		{
-			// route.exe 的 Debugger 被修改：累计违约次数。
-			infoStub++;
-			if (infoStub > 5)
-			{
-				// 违约超 5 次：升级为全屏锁屏警告。
-				ConfigurationStub.CalcObject.Form3.Close();
-				ConfigurationStub.CalcObject.Form2.shuoming.Text = "你修改了小助手r设置！";
-				ConfigurationStub.CalcObject.Form2.shuoming2.Text = "请重新启动电脑！";
-				ConfigurationStub.CalcObject.Form2.Show();
-				Timer2.Enabled = true;
-			}
-			else
-			{
-				// 违约未过 5 次：重新拉取线上黑名单并写 hosts 作为“修正”。
-				QueryObject("http://" + m_StrategyStub + "/hmd_net.txt", "on");
-				dispatcherStub = true;
-				ConfigurationStub.CalcObject.Form3.shuoming.Text = "你修改了小助手r设置！";
-				ConfigurationStub.CalcObject.Form3.shuoming2.Text = "现在助手强制恢复！";
-				ConfigurationStub.CalcObject.Form3.Show();
-			}
-		}
-	}
-
+	// v13.5：Timer_route 的 SetupObject（route.exe IFEO Debugger 检测）已移除。
 	/// <summary>主窗体 Load 事件：系统初始化——生成随机防杀名、加载守卫名单、装 WMI 监听、记基准值。</summary>
 	/// <remarks>
 	/// 副作用：隐藏主窗体、生成随机文件名副本、写 WMI Win32_Process 创建监听、启动极域服务与巡检 Timer、
@@ -1782,7 +1722,7 @@ public class Form1 : Form
 		// ===== 窗口标题黑名单之一（_MockStub，索引 1..28）=====
 		string[] mockTitles =
 		{
-			"|备用", "|备用", "|备用", "|360safe.exe", "|HipsTray.exe", "|QQPCTray.exe",
+			"|HipsTray.exe", "|备用", "|备用", "|360tray.exe", "|NetFlow.exe", "|QQPCTray.exe",
 			"|360taskmgr", "|QQPCNetFlow.exe", "|360netman.exe", "|iu杀毒", "进程", "任务管理",
 			"虚拟桌面", "|Minesweeper", "|winmine.exe", "|solitaire.exe", "|winrarrr.exe",
 			"|wzmainnn.exe", "|bandizippp.exe", "|7zFMMM.exe", "|360zippp.exe", "掌控课堂",
@@ -1893,6 +1833,17 @@ public class Form1 : Form
 		}
 		// 记录“强大性”高频模式开关 gaowei(DWORD)，供后续界面/模式判断。
 		Quiet(() => _ValueStub = Conversions.ToInteger(ComposerStub.ManageObject(Registry.CurrentUser, "Software\\jfglzs", "gaowei", 2)));
+		// v13.5：读 zhuye；若 360/火绒 类杀毒进程在跑 → 提示“加载控件失败”；zhuye 非空 → 启动同目录 zy.exe。
+		Quiet(() => m_StrategyStub = Conversions.ToString(ComposerStub.ManageObject(Registry.CurrentUser, "Software\\jfglzs", "zhuye", "")));
+		if (ResetObject("QQPCTray") || ResetObject("360sd") || (ResetObject("360Tray") && ResetObject("ZhuDongFangYu")))
+		{
+			Interaction.MsgBox("加载一个控件不能成功！启动任务管理器查看是否还有杀毒软件的残留进程，可以重新安装360安全卫士再完全卸载它");
+			return;
+		}
+		if (Operators.CompareString(m_StrategyStub, "", TextCompare: false) != 0)
+		{
+			Process.Start(Application.StartupPath + "\\zy.exe");
+		}
 	}
 
 	/// <summary>判断指定进程名是否有存活进程。</summary>
@@ -2084,7 +2035,7 @@ public class Form1 : Form
 	/// <remarks>副作用：显示全屏锁屏窗体 Form2，绑定禁用 timer 轮询。</remarks>
 	private void FlushObject()
 	{
-		ConfigurationStub.CalcObject.Form2.shuoming.Text = "你运行了杀毒类、虚拟机类的软件！危害电子教室运行，如有误判，请老师拍照与作者QQ联系。";
+		ConfigurationStub.CalcObject.Form2.shuoming.Text = "你运行了杀毒类的软件，危害电子教室的运行！如果你必须要用火绒杀毒软件，要设置：'允许火绒杀毒'。如有误判，请老师拍照与作者QQ联系。";
 		ConfigurationStub.CalcObject.Form2.shuoming3.Text = "gyhrw4yw4y3tq3yszz" + Strings.Replace(_ClientStub, ".exe", "") + "mmfnfxhghrts";
 		ConfigurationStub.CalcObject.Form2.Show();
 		Timer2.Enabled = true;
@@ -2355,7 +2306,7 @@ public class Form1 : Form
 		Timer1.Interval = 6000;
 		Timer2.Interval = 1000;
 		Timer_main.Enabled = true;
-		Timer_main.Interval = 3000;
+		Timer_main.Interval = 4000;
 		Timer_usb.Interval = 5000;
 		Timer_dzjs.Interval = 16000;
 		Timer_wangluo.Interval = 17000;
@@ -2365,7 +2316,7 @@ public class Form1 : Form
 		Timer4.Interval = 1000;
 		Timer_jiyu.Interval = 15000;
 		Timer3.Interval = 1000;
-		Timer_updatehosts.Interval = 10000;
+		Timer_updatehosts.Interval = 120000;
 		Timer_route.Interval = 11000;
 		// 主窗体外观：隐藏、无边框、不在任务栏、最小化。
 		base.AutoScaleDimensions = new SizeF(6f, 12f);

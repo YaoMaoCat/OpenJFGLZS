@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -1603,7 +1603,7 @@ public class Form1 : Form
 		{
 			CallbackAdvisor.QueryReader(Registry.LocalMachine, "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\StandardProfile", "EnableFirewall", 0, RegistryValueKind.DWord);
 			CallbackAdvisor.QueryReader(Registry.LocalMachine, "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile", "EnableFirewall", 0, RegistryValueKind.DWord);
-			CallbackAdvisor.QueryReader(Registry.LocalMachine, "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile\\PublicProfile", "EnableFirewall", 0, RegistryValueKind.DWord);
+			CallbackAdvisor.QueryReader(Registry.LocalMachine, "SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\DomainProfile", "EnableFirewall", 0, RegistryValueKind.DWord);
 			// 禁用 Ctrl+Alt+Del 上的“锁定计算机”。
 			CallbackAdvisor.QueryReader(Registry.CurrentUser, "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System", "DisableLockWorkstation", 1, RegistryValueKind.DWord);
 		});
@@ -1705,7 +1705,7 @@ public class Form1 : Form
 		RunQuietly(delegate
 		{
 			CallbackAdvisor.QueryReader(Registry.LocalMachine, "SOFTWARE\\Policies\\Microsoft\\Edge", "WebWidgetAllowed", 0, RegistryValueKind.DWord);
-			CallbackAdvisor.QueryReader(Registry.CurrentUser, "Microsoft\\Windows\\CurrentVersion\\Search", "SearchboxTaskbarMode", 0, RegistryValueKind.DWord);
+			CallbackAdvisor.QueryReader(Registry.CurrentUser, "Software\\Microsoft\\Windows\\CurrentVersion\\Search", "SearchboxTaskbarMode", 0, RegistryValueKind.DWord);
 			CallbackAdvisor.QueryReader(Registry.LocalMachine, "SOFTWARE\\Policies\\Microsoft\\WindowsStore", "RemoveWindowsStore", 1, RegistryValueKind.DWord);
 			CallbackAdvisor.QueryReader(Registry.CurrentUser, "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "ShowTaskViewButton", 0, RegistryValueKind.DWord);
 			CallbackAdvisor.SortReader(Registry.CurrentUser, "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer", "DesktopProcess");
@@ -2827,7 +2827,7 @@ public class Form1 : Form
 		Label12.Name = "Label12";
 		Label12.Size = new Size(83, 12);
 		Label12.TabIndex = 25;
-		Label12.Text = "3、杀毒软件：";
+		Label12.Text = "3、\"火绒\"杀毒软件：";
 		Label13.AutoSize = true;
 		Label13.Location = new Point(64, 200);
 		Label13.Name = "Label13";
@@ -2917,7 +2917,7 @@ public class Form1 : Form
 		Label14.Name = "Label14";
 		Label14.Size = new Size(293, 12);
 		Label14.TabIndex = 40;
-		Label14.Text = "（建议禁止，学生可用杀毒软件的\"粉碎文件\"等功能）";
+		Label14.Text = "（建议禁止，学生可用它的\"粉碎文件\"等功能，注：360安全卫士、QQ电脑管家类永远是禁止）";
 		Label3.AutoSize = true;
 		Label3.Location = new Point(30, 696);
 		Label3.Name = "Label3";
@@ -3009,7 +3009,7 @@ public class Form1 : Form
 		Label20.Name = "Label20";
 		Label20.Size = new Size(275, 12);
 		Label20.TabIndex = 51;
-		Label20.Text = "（安装软件或复制exe文件到硬盘要先退出小助手）";
+		Label20.Text = "（如果不是全部允许，安装软件或复制exe文件到硬盘，要先退出小助手）";
 		Label21.AutoSize = true;
 		Label21.ForeColor = Color.Black;
 		Label21.Location = new Point(564, 375);

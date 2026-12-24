@@ -1,7 +1,7 @@
 // =============================================================================
 // Form1.cs —— about.exe 的主窗体（机器码/关于 + 管理控制台小窗）
 //
-// 显示"学生机房管理助手 v13.1"关于窗体的外观，提供菜单：
+// 显示"学生机房管理助手 v13.5"关于窗体的外观，提供菜单：
 // 设置(set.exe)、退出程序(Form3 密码门)、启动小助手(拉起监控组件)、访问官网。
 // 同时负责：
 //  - 周期（Timer）检测 jfglzsn 主进程是否存活，用 Label2 显示工作状态；
@@ -621,7 +621,7 @@ public class Form1 : Form
 		base.MainMenuStrip = MenuStrip1;
 		base.Name = "Form1";
 		base.StartPosition = FormStartPosition.CenterScreen;
-		Text = "学生机房管理助手v13.1";
+		Text = "学生机房管理助手v13.5";
 		// —— 恢复布局并执行 ——
 		MenuStrip1.ResumeLayout(performLayout: false);
 		MenuStrip1.PerformLayout();
