@@ -2,7 +2,7 @@
 
 ![deobf](picture/deobf.jpg)
 
-本仓库由 GLM5.3-Flash 对部分未去混淆代码进行还原。
+本仓库由 AI 对部分未去混淆代码进行还原。
 
 > 本仓库是针对「学生机房管理助手」（www.jfglzs.com）v13.5 的
 > 反向工程还原项目。
@@ -47,12 +47,13 @@
 | 15 | 壁纸 / 屏保 / 下载策略 / IE 链接栏等设置由安装程序直接写入 | `Set.CustomizeReader` 等 |
 | 16 | 创建 `HKLM\SOFTWARE\Policies\Google\Chrome`、`Policies\Microsoft\Edge` 等策略键并写入 `AllowDinosaurEasterEgg` / `AllowSurfGame`（禁用 Chrome 恐龙彩蛋与 Edge 冲浪游戏）；IE 侧写 `Restrictions\NoBrowserSaveAs`（禁另存为） | `Set.CustomizeReader` |
 | 17 | 向桌面、公共桌面、IE 收藏夹 links 目录写入「百度搜索&网址导航.url」；当桌面上没有匹配浏览器时，强制投放一个到桌面 | `Set.ReadReader` / `DefineReader` |
+| 18 | `zy\` 下 10 个 .NET 小程序启动即隐藏窗口，用 `浏览器路径 + " www.zmyxl2008.com"` 参数拉起浏览器，把主页锁到 www.zmyxl2008.com | `src/Zy/*/Form1.cs` |
 
 > 关于"篡改浏览器主页"：还原出的源码中**没有**直接写浏览器主页的注册表项
-> （未出现 `Homepage` / `Start Page` / `RestoreOnStartup` 之类键）。`www.zmyxl2008.com`
-> 在代码注释里标注为"默认主页域名"，但实际只写入它自身的配置键
-> `HKCU\Software\jfglzs\zhuye`（黑名单服务器地址）。浏览器侧的主页/导航指向，
-> 由上面第 13、17 条中替换后的浏览器副本与导航 `.url` 文件承载。
+> （未出现 `Homepage` / `Start Page` / `RestoreOnStartup` 之类键），但 `zy\` 下的
+> 10 个 .NET 小程序会在启动时用 `浏览器路径 + " www.zmyxl2008.com"` 的命令行参数
+> 拉起浏览器，从而把主页定位到 `www.zmyxl2008.com`；第 13、17 条中替换后的浏览器
+> 副本与导航 `.url` 文件也参与承接。`HKCU\Software\jfglzs\zhuye` 只是黑名单服务器地址。
 
 ## 这个仓库是干嘛的
 
