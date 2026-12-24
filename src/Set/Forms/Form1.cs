@@ -1340,6 +1340,26 @@ public class Form1 : Form
 	// 副作用：读写文件/注册表、联网、杀进程、弹提示。
 	private void SelectReader(object sender, EventArgs e)
 	{
+		// v13.5：无杀毒进程时，扫公共桌面 *.exe 与桌面 *.lnk，发现 360 浏览器提示“不能禁止其下载”。
+		string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+		if (!(ResetReader("QQPCTray") || ResetReader("360sd") || ResetReader("360Tray") || ResetReader("HipsTray")))
+		{
+			string directory = "C:\\Users\\Public\\Desktop";
+			foreach (string current in BroadcasterAdvisor.CalculateReader.FileSystem.GetFiles(directory, Microsoft.VisualBasic.FileIO.SearchOption.SearchTopLevelOnly, "*.exe"))
+			{
+				if (Strings.InStr(current, "360 极速浏览器X") > 0 || Strings.InStr(current, "360极速浏览器") > 0 || Strings.InStr(current, "360安全浏览器") > 0)
+				{
+					Interaction.MsgBox("提醒：卸载360浏览器，本软件不能禁止这个浏览器的下载功能。建议win7只安装Google Chrome浏览器。");
+				}
+			}
+			foreach (string current2 in BroadcasterAdvisor.CalculateReader.FileSystem.GetFiles(folderPath, Microsoft.VisualBasic.FileIO.SearchOption.SearchTopLevelOnly, "*.lnk"))
+			{
+				if (Strings.InStr(current2, "360 极速浏览器X") > 0 || Strings.InStr(current2, "360极速浏览器") > 0 || Strings.InStr(current2, "360安全浏览器") > 0)
+				{
+					Interaction.MsgBox("提醒：卸载360浏览器，本软件不能禁止这个浏览器的下载功能。建议win7只安装Google Chrome浏览器。");
+				}
+			}
+		}
 		// 联网检查：连不上 www.baidu.com:443 则中断并提示（黑名单需联网下载）。
 		if (!IsPortOpen("www.baidu.com", 443))
 		{
