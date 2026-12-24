@@ -1229,14 +1229,14 @@ public class Form1 : Form
 		string productName = versionInfo.ProductName;
 		string fileDescription = versionInfo.FileDescription;
 		text = productName + fileDescription;
-		// 依 shadu_jianche 开关决定匹配窗口标题黑名单(_MockStub)档位。
+		// 依 shadu_jianche 开关决定匹配窗口标题黑名单(_MockStub)档位（v13.5：1/11→2/1）。
 		if (Operators.CompareString(m_TaskStub, "off", TextCompare: false) != 0)
 		{
-			m_ModelStub = 1;
+			m_ModelStub = 2;
 		}
 		else
 		{
-			m_ModelStub = 11;
+			m_ModelStub = 1;
 		}
 		checked
 		{
